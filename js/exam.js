@@ -34,6 +34,7 @@ async function loadExamData() {
 
     renderSchedule();
     renderAttendanceCounts();
+    updateClock();
   } catch (e) {
     alert('載入考試資料失敗：' + e.message);
   }
