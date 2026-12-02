@@ -133,9 +133,9 @@ function updateClock() {
   const currentPeriod = getCurrentPeriod(now, date);
 
   if (currentPeriod) {
-    // 正在考試中：顯示節次 + 倒數到該節結束
+    // 正在考試中：只顯示節次 + 科目，倒數到該節結束
     const s = examSchedules[currentPeriod];
-    periodLabel.textContent = `目前第 ${currentPeriod} 節（${PERIOD_LABELS[currentPeriod]}）${s.subject ? '— ' + s.subject : ''}`;
+    periodLabel.textContent = `第 ${currentPeriod} 節${s.subject ? ' — ' + s.subject : ''}`;
     countdownLabel.textContent = '距離本節結束';
     countdownLabel.style.color = '#ffab00';
 
@@ -160,9 +160,9 @@ function updateClock() {
   const nextPeriod = getNextPeriod(now, date);
 
   if (nextPeriod) {
-    // 下課休息中：顯示目前有第 X 節，但尚未開始
+    // 下課休息中：顯示「以下課中」
     const s = examSchedules[nextPeriod];
-    periodLabel.textContent = `目前有第 ${nextPeriod} 節（${PERIOD_LABELS[nextPeriod]}）${s.subject ? '— ' + s.subject : ''}（尚未開始）`;
+    periodLabel.textContent = '以下課中';
     countdownLabel.textContent = '距離下一節開始';
     countdownLabel.style.color = '#4caf50';
 
@@ -195,8 +195,8 @@ function updateClock() {
     return;
   }
 
-  // 4. 有排程但今日無更多考試節次
-  periodLabel.textContent = '今日無考試節次';
+  // 4. 有排程但今日無更多考試節次（非考試時間 → 下課中）
+  periodLabel.textContent = '以下課中';
   countdownLabel.textContent = '';
   countdownLabel.style.color = '';
   countdown.textContent = '--:--:--';
