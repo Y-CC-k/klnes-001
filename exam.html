@@ -125,23 +125,24 @@
 
       .save-bar button.action-btn { flex: 1; }
 
-      /* ---------- 大字體人數顯示（三列並排） ---------- */
+      /* ---------- 大字體人數顯示（三列垂直） ---------- */
       .counts-big {
-        display: flex; flex-direction: row; gap: 20px; justify-content: center;
+        display: flex; flex-direction: column; gap: 18px; align-items: center;
       }
 
       .count-big-item {
-        display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+        width: 100%;
       }
 
       .count-label {
-        font-size: 20px; font-weight: bold; color: var(--primary-dark);
+        font-size: 22px; font-weight: bold; color: var(--primary-dark);
       }
 
       .count-big-item input {
-        width: 100%; max-width: 200px; height: 64px; font-size: 40px; font-weight: bold;
+        width: 180px; height: 72px; font-size: 44px; font-weight: bold;
         text-align: center; border: 2px solid var(--primary-border);
-        border-radius: 10px; color: var(--primary-dark);
+        border-radius: 12px; color: var(--primary-dark);
       }
 
       /* ---------- Bottom clock card ---------- */
