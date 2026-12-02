@@ -181,8 +181,20 @@ function updateClock() {
     return;
   }
 
-  // 3. 今日無更多考試節次
-  periodLabel.textContent = '目前無考試節次';
+  // 3. 檢查是否有任何考試排程資料
+  const hasAnySchedule = EXAM_PERIODS.some(p => examSchedules[p] && examSchedules[p].subject);
+
+  if (!hasAnySchedule) {
+    // 尚未設定任何考試排程
+    periodLabel.textContent = '請先設定考試排程';
+    countdownLabel.textContent = '';
+    countdownLabel.style.color = '';
+    countdown.textContent = '--:--:--';
+    return;
+  }
+
+  // 4. 有排程但今日無更多考試節次
+  periodLabel.textContent = '今日無考試節次';
   countdownLabel.textContent = '';
   countdownLabel.style.color = '';
   countdown.textContent = '--:--:--';
