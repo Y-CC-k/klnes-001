@@ -186,7 +186,18 @@
     <div id="controlRoot"></div>
 
     <div class="exam-container">
-      <!-- 上區：左右分別為考試排程設定 與 考試人數統計 -->
+      <!-- 上區：目前時間 + 倒數計時（自成一區，放在最上） -->
+      <div class="exam-bottom">
+        <div class="clock-card">
+          <div style="font-size:14px; opacity:0.8; margin-bottom:8px;">目前時間</div>
+          <div class="current-time" id="currentTime">--:--:--</div>
+          <div class="period-label" id="currentPeriod">目前無考試節次</div>
+          <div class="countdown-label" id="countdownLabel">距離本節結束</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+        </div>
+      </div>
+
+      <!-- 下區：左右分別為考試排程設定 與 考試人數統計 -->
       <div class="exam-top">
         <!-- 左欄：考試日期 + 四節考試時間 -->
         <div class="exam-left-col">
@@ -226,17 +237,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- 下區：目前時間 + 倒數計時（橫跨全寬） -->
-      <div class="exam-bottom">
-        <div class="clock-card">
-          <div style="font-size:14px; opacity:0.8; margin-bottom:8px;">目前時間</div>
-          <div class="current-time" id="currentTime">--:--:--</div>
-          <div class="period-label" id="currentPeriod">目前無考試節次</div>
-          <div class="countdown-label" id="countdownLabel">距離本節結束</div>
-          <div class="countdown" id="countdown">--:--:--</div>
         </div>
       </div>
     </div>
