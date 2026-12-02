@@ -158,7 +158,7 @@ async function getMembersByClass(fullClassName, period) {
   return (students || []).map((s, idx) => {
     const st = stateMap[s.id] || {};
     const gradeStr = String(s.grade);
-    const className = `年${s.class}班`;
+    const className = `${gradeStr}年${s.class}班`;
     const seatNo = String(s.seat_no);
     const name = s.name;
     const key = `${gradeStr}_${className}_${seatNo}_${name}`;

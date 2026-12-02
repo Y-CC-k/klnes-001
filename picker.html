@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/common.js?v=3"></script>
     <style>
@@ -121,37 +122,8 @@
   </head>
   <body>
 
-    <div id="loginOverlay" class="login-overlay">
-      <div class="login-card">
-        <h3><i class="fa-solid fa-user-lock"></i> 教師身分驗證</h3>
-        <input type="text" id="accountInput" class="login-input" placeholder="請輸入帳號" autocomplete="off">
-        <input type="password" id="passwordInput" class="login-input" placeholder="請輸入密碼" onkeypress="if(event.key==='Enter') verifyLogin()">
-        <button id="loginBtn" onclick="verifyLogin()"><i class="fa-solid fa-right-to-bracket"></i> 登入系統</button>
-      </div>
-    </div>
-
-    <div class="control-panel">
-      <div class="single-row">
-        <select class="nav-select" onchange="navigateToPage(this.value)">
-          <option value="Picker" selected>🎲 抽籤</option>
-          <option value="Attendance">📋 點名</option>
-          <option value="Points">⭐ 加分</option>
-          <option value="SeatMap">🪑 座位</option>
-          <option value="Report">📊 統計</option>
-        </select>
-
-        <div style="display: flex; align-items: center; gap: 4px; flex: 1;">
-          <span id="teacherNameDisplay" class="teacher-tag" style="display: none;"></span>
-          <select id="classSelect" onchange="loadMembers()">
-            <option value="">-- 請先登入 --</option>
-          </select>
-        </div>
-
-        <button id="logoutBtn" class="action-btn btn-logout" title="登出" onclick="logout()" style="display:none;">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
-      </div>
-    </div>
+    <div id="loginRoot"></div>
+    <div id="controlRoot"></div>
 
     <div class="stage-container">
       <div id="winnerCard" class="winner-card">
@@ -167,6 +139,8 @@
     <div id="gridContainer" class="grid-container"></div>
 
     <script>
+      initLayout('Picker');
+
       let currentMembers = [];
       let isPicking = false;
 

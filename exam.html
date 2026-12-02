@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/common.js?v=3"></script>
+    <script src="js/exam.js"></script>
+    <style>
+      :root {
+        --primary-color: #5d4037;
+        --primary-dark: #3e2723;
+        --primary-light: #efebe9;
+        --primary-border: #bcaaa4;
+      }
+
+      * { box-sizing: border-box; touch-action: manipulation; }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 12px; background-color: #f0f2f5; max-width: 1200px; margin: 0 auto;
+      }
+
+      .login-overlay {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px;
+      }
+
+      .login-card {
+        background: white; padding: 25px 20px; border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3); text-align: center; width: 100%; max-width: 320px;
+      }
+
+      .login-card h3 { margin: 0 0 15px 0; color: #222; font-size: 20px; }
+      .login-input { width: 100%; padding: 12px; margin-bottom: 12px; font-size: 16px; border: 2px solid #ccc; border-radius: 8px; }
+      .login-card button { width: 100%; padding: 12px; font-size: 16px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+      .control-panel {
+        background: white; padding: 10px 14px; border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 12px;
+      }
+
+      .single-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; flex-wrap: nowrap;
+      }
+
+      select.nav-select {
+        background-color: var(--primary-light); color: var(--primary-dark);
+        border: 2px solid var(--primary-border); font-weight: bold; font-size: 15px;
+        border-radius: 8px; padding: 6px 8px; cursor: pointer; height: 40px; min-width: 80px; flex-shrink: 0;
+      }
+
+      .teacher-tag {
+        color: var(--primary-dark); font-weight: bold; background-color: var(--primary-light);
+        padding: 6px 10px; border-radius: 8px; font-size: 14px; border: 1.5px solid var(--primary-border);
+        white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;
+      }
+
+      select, input[type="date"], input[type="time"], input[type="number"], input[type="text"], button.action-btn {
+        padding: 6px 10px; font-size: 14px; border-radius: 8px; border: 2px solid #ccc; height: 40px; font-weight: bold;
+      }
+
+      select { background-color: white; cursor: pointer; flex: 1; min-width: 90px; }
+      input[type="date"], input[type="time"], input[type="number"], input[type="text"] { flex-shrink: 0; width: 138px; padding: 6px 4px; font-size: 14px; }
+      .single-row > span { flex-shrink: 0; }
+
+      .action-btn {
+        color: white; border: none; cursor: pointer; font-weight: bold;
+        white-space: nowrap; transition: background-color 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0;
+      }
+
+      .btn-query { background-color: var(--primary-color); }
+      .btn-save { background-color: #2e7d32; }
+      .btn-logout { background-color: #757575; padding: 6px 10px; border: none; }
+
+      /* ---------- Exam layout ---------- */
+      .exam-container {
+        display: flex; flex-direction: column; gap: 16px;
+      }
+
+      .exam-top {
+        display: flex; gap: 16px;
+      }
+
+      .exam-left-col, .exam-right-col {
+        flex: 1; display: flex; flex-direction: column; gap: 12px;
+      }
+
+      .exam-bottom {
+        flex-shrink: 0;
+      }
+
+      .card {
+        background: white; border-radius: 12px; padding: 14px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .card h3 {
+        margin: 0 0 12px 0; font-size: 16px; color: var(--primary-dark);
+        display: flex; align-items: center; gap: 8px;
+      }
+
+      .date-row {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      }
+
+      .schedule-item, .count-item {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+      }
+
+      .schedule-item label, .count-item label {
+        min-width: 56px; font-size: 14px; font-weight: bold; color: #333;
+      }
+
+      .schedule-fields, .count-fields {
+        display: flex; gap: 6px; flex: 1;
+      }
+
+      .save-bar {
+        display: flex; gap: 8px; margin-top: 8px;
+      }
+
+      .save-bar button.action-btn { flex: 1; }
+
+      /* ---------- Bottom clock card ---------- */
+      .clock-card {
+        background: var(--primary-dark); color: white; border-radius: 16px;
+        padding: 24px; text-align: center; box-shadow: 0 4px 12px rgba(62,39,35,0.3);
+      }
+
+      .clock-card .current-time {
+        font-size: 56px; font-weight: bold; font-variant-numeric: tabular-nums;
+        margin: 6px 0; letter-spacing: -1px;
+      }
+
+      .clock-card .period-label {
+        font-size: 22px; font-weight: bold; margin: 6px 0; opacity: 0.95;
+      }
+
+      .clock-card .countdown {
+        font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums;
+        color: #ffab00; margin: 10px 0;
+      }
+
+      .clock-card .countdown-label {
+        font-size: 15px; opacity: 0.8; margin-bottom: 4px;
+      }
+
+      @media (max-width: 768px) {
+        .exam-top { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div id="loginRoot"></div>
+    <div id="controlRoot"></div>
+
+    <div class="exam-container">
+      <!-- 上區：左右分別為考試排程設定 與 考試人數統計 -->
+      <div class="exam-top">
+        <!-- 左欄：考試日期 + 四節考試時間 -->
+        <div class="exam-left-col">
+          <div class="card">
+            <h3><i class="fa-solid fa-calendar-days"></i> 考試排程設定</h3>
+            <div class="date-row">
+              <label>考試日期：</label>
+              <input type="date" id="examDate" onchange="loadExamData()">
+            </div>
+            <div id="scheduleContainer">
+              <!-- 由 exam.js 渲染四節考試輸入 -->
+            </div>
+            <div class="save-bar">
+              <button class="action-btn btn-save" id="saveScheduleBtn" onclick="saveSchedule()">
+                <i class="fa-solid fa-floppy-disk"></i> 儲存排程
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：應到 / 實到 / 缺席人數 -->
+        <div class="exam-right-col">
+          <div class="card">
+            <h3><i class="fa-solid fa-users"></i> 考試人數統計</h3>
+            <div id="attendanceContainer">
+              <!-- 由 exam.js 渲染四節人數輸入 -->
+            </div>
+            <div class="save-bar">
+              <button class="action-btn btn-save" id="saveAttendanceBtn" onclick="saveAttendance()">
+                <i class="fa-solid fa-floppy-disk"></i> 儲存人數
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下區：目前時間 + 倒數計時（橫跨全寬） -->
+      <div class="exam-bottom">
+        <div class="clock-card">
+          <div style="font-size:14px; opacity:0.8; margin-bottom:8px;">目前時間</div>
+          <div class="current-time" id="currentTime">--:--:--</div>
+          <div class="period-label" id="currentPeriod">目前無考試節次</div>
+          <div class="countdown-label">距離本節結束</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      initLayout('Exam');
+    </script>
+  </body>
+</html>

@@ -90,3 +90,42 @@ alter table public.class_attendance drop constraint if exists uq_attendance_clas
 alter table public.class_attendance add constraint uq_attendance_class_period_day
   unique (grade, class_name, seat_no, name, period, record_date);
 create index if not exists idx_points_class on public.class_points_log(full_class_name);
+
+-- =====================================================================
+-- 考試排程與點名 (Exam Schedule & Attendance)
+-- 考試說明頁：考試日期、四節考試時間、應到/實到/缺席人數、倒數計時
+-- =====================================================================
+
+-- 考試排程：每日每節的考試科目與時間
+create table if not exists public.exam_schedules (
+  id bigserial primary key,
+  exam_date date not null,
+  period int not null check (period between 1 and 4),
+  subject text not null,
+  start_time time not null,
+  end_time time not null,
+  created_at timestamptz default now(),
+  unique (exam_date, period)
+);
+
+-- 考試點名人數統計
+create table if not exists public.exam_attendance (
+  id bigserial primary key,
+  exam_date date not null,
+  period int not null check (period between 1 and 4),
+  expected int not null default 0,
+  actual int not null default 0,
+  absent int not null default 0,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  unique (exam_date, period)
+);
+
+alter table public.exam_schedules enable row level security;
+alter table public.exam_attendance enable row level security;
+
+create policy "auth all exam_schedules" on public.exam_schedules for all to authenticated using (true) with check (true);
+create policy "auth all exam_attendance" on public.exam_attendance for all to authenticated using (true) with check (true);
+
+create index if not exists idx_exam_schedules_date on public.exam_schedules(exam_date);
+create index if not exists idx_exam_attendance_date on public.exam_attendance(exam_date);
