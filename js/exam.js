@@ -130,13 +130,16 @@ async function saveSchedule() {
 // ---------- Current time & countdown timer ----------
 function updateClock() {
   const now = new Date();
-  const timeStr = now.toLocaleTimeString('zh-TW', { hour12: false });
-  document.getElementById('currentTime').textContent = timeStr;
-
-  const date = currentExamDate || todayISO();
+  const timeEl = document.getElementById('currentTime');
   const periodLabel = document.getElementById('currentPeriod');
   const countdownLabel = document.getElementById('countdownLabel');
   const countdown = document.getElementById('countdown');
+
+  // 安全檢查：確保所有 DOM 元素都存在
+  if (!timeEl || !periodLabel || !countdownLabel || !countdown) return;
+
+  const timeStr = now.toLocaleTimeString('zh-TW', { hour12: false });
+  timeEl.textContent = timeStr;
 
   // 1. 找出目前進行中的考試節次
   const currentPeriod = getCurrentPeriod(now, date);
