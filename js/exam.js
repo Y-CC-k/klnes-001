@@ -1,5 +1,5 @@
 // Exam page logic for the class attendance system.
-// Handles: exam schedule (date + 4 periods), attendance counts (expected/actual/absent),
+// Handles: exam schedule (date + 4 periods), attendance count inputs (expected/actual/absent),
 // current time display, and countdown timer for the current period.
 
 const EXAM_PERIODS = [1, 2, 3, 4];
@@ -7,7 +7,6 @@ const PERIOD_LABELS = { 1: '第一節', 2: '第二節', 3: '第三節', 4: '第�
 
 let currentExamDate = '';
 let examSchedules = {};   // period -> { subject, start_time, end_time }
-let examAttendance = {};  // period -> { expected, actual, absent }
 let timerInterval = null;
 
 // ---------- Date helpers ----------
@@ -32,16 +31,6 @@ async function loadExamData() {
 
     examSchedules = {};
     (schedules || []).forEach(s => { examSchedules[s.period] = s; });
-
-    // Load attendance counts
-    const { data: atts, error: aErr } = await window.sb
-      .from('exam_attendance')
-      .select('*')
-      .eq('exam_date', date);
-    if (aErr) throw aErr;
-
-    examAttendance = {};
-    (atts || []).forEach(a => { examAttendance[a.period] = a; });
 
     renderSchedule();
     renderAttendanceCounts();
@@ -77,15 +66,14 @@ function renderAttendanceCounts() {
   container.innerHTML = '';
 
   EXAM_PERIODS.forEach(p => {
-    const a = examAttendance[p] || { expected: 0, actual: 0, absent: 0 };
     const item = document.createElement('div');
     item.className = 'count-item';
     item.innerHTML = `
       <label>${PERIOD_LABELS[p]}</label>
       <div class="count-fields">
-        <input type="number" id="exp-${p}" placeholder="應到" value="${a.expected || 0}" min="0">
-        <input type="number" id="act-${p}" placeholder="實到" value="${a.actual || 0}" min="0">
-        <input type="number" id="abs-${p}" placeholder="缺席" value="${a.absent || 0}" min="0">
+        <input type="number" id="exp-${p}" placeholder="應到" value="" min="0">
+        <input type="number" id="act-${p}" placeholder="實到" value="" min="0">
+        <input type="number" id="abs-${p}" placeholder="缺席" value="" min="0">
       </div>
     `;
     container.appendChild(item);
@@ -135,49 +123,6 @@ async function saveSchedule() {
   } catch (e) {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> 儲存排程';
-    alert('儲存失敗：' + e.message);
-  }
-}
-
-// ---------- Save attendance counts ----------
-async function saveAttendance() {
-  const date = currentExamDate || todayISO();
-  const rows = [];
-
-  for (const p of EXAM_PERIODS) {
-    const expected = parseInt(document.getElementById(`exp-${p}`).value) || 0;
-    const actual = parseInt(document.getElementById(`act-${p}`).value) || 0;
-    const absent = parseInt(document.getElementById(`abs-${p}`).value) || 0;
-
-    rows.push({
-      exam_date: date,
-      period: p,
-      expected: expected,
-      actual: actual,
-      absent: absent,
-    });
-  }
-
-  if (!confirm(`確認儲存 ${date} 的考試人數統計？`)) return;
-
-  const btn = document.getElementById('saveAttendanceBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 儲存中...';
-
-  try {
-    for (const row of rows) {
-      const { error } = await window.sb
-        .from('exam_attendance')
-        .upsert(row, { onConflict: 'exam_date, period' });
-      if (error) throw error;
-    }
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> 儲存人數';
-    alert('考試人數已儲存！');
-    loadExamData();
-  } catch (e) {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> 儲存人數';
     alert('儲存失敗：' + e.message);
   }
 }
