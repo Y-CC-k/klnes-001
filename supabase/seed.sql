@@ -1,6 +1,6 @@
 -- Seed data. Run AFTER creating the teacher user in Supabase Auth.
 -- 1) Supabase Dashboard -> Authentication -> Users -> Add user
---    Email: teacher01@school.local   Password: pass123   (auto-confirm)
+--    (create user in Supabase Auth -> Users -> Add user with your own credentials)
 -- 2) Run this script.
 
 -- Teacher profile

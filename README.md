@@ -21,8 +21,6 @@ Features:
 1. Create a project at https://supabase.com
 2. SQL Editor → run `supabase/schema.sql`
 3. Authentication → Users → Add user:
-   - Email: `teacher01@school.local`
-   - Password: `pass123`
    - Auto Confirm User: on
 4. SQL Editor → run `supabase/seed.sql`
 5. Project Settings → API → copy `Project URL` and `anon public` key.
