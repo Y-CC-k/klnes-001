@@ -117,6 +117,7 @@ async function saveSchedule() {
 // ---------- Current time & countdown timer ----------
 function updateClock() {
   const now = new Date();
+  const date = currentExamDate || todayISO();
   const timeEl = document.getElementById('currentTime');
   const periodLabel = document.getElementById('currentPeriod');
   const countdownLabel = document.getElementById('countdownLabel');
