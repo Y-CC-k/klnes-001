@@ -103,11 +103,6 @@
         min-height: 340px;
       }
 
-      .card h3 {
-        margin: 0 0 12px 0; font-size: 16px; color: var(--primary-dark);
-        display: flex; align-items: center; gap: 8px;
-      }
-
       .date-row {
         display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
       }
@@ -142,7 +137,6 @@
 
       .count-label {
         font-size: 22px; font-weight: bold; color: var(--primary-dark);
-        min-width: 70px;
       }
 
       .count-big-item input {
@@ -186,18 +180,15 @@
     <div id="controlRoot"></div>
 
     <div class="exam-container">
-      <!-- 上區：目前時間 + 倒數計時（自成一區，放在最上） -->
+      <!-- 區塊一：目前時間（自成一區，最上） -->
       <div class="exam-bottom">
         <div class="clock-card">
           <div style="font-size:14px; opacity:0.8; margin-bottom:8px;">目前時間</div>
           <div class="current-time" id="currentTime">--:--:--</div>
-          <div class="period-label" id="currentPeriod">目前無考試節次</div>
-          <div class="countdown-label" id="countdownLabel">距離本節結束</div>
-          <div class="countdown" id="countdown">--:--:--</div>
         </div>
       </div>
 
-      <!-- 下區：左右分別為考試排程設定 與 考試人數統計 -->
+      <!-- 區塊二：左右分別為考試排程設定 與 考試人數統計 -->
       <div class="exam-top">
         <!-- 左欄：考試日期 + 四節考試時間 -->
         <div class="exam-left-col">
@@ -239,10 +230,20 @@
           </div>
         </div>
       </div>
+
+      <!-- 區塊三：倒數計時 -->
+      <div class="exam-bottom">
+        <div class="clock-card">
+          <div style="font-size:14px; opacity:0.8; margin-bottom:8px;">倒數計時</div>
+          <div class="period-label" id="currentPeriod">目前無考試節次</div>
+          <div class="countdown-label" id="countdownLabel">距離本節結束</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+        </div>
+      </div>
     </div>
 
     <script>
       initLayout('Exam');
     </script>
   </body>
-</html>
+</html></think>我現在清楚狀況了。我需要直接編輯 exam.html 的 body 區塊。讓我使用正確的編輯方式來修正巢狀結構。<tool_call>edit<arg_key>path</arg_key><arg_value>D:\class-attendance/exam.html
