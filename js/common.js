@@ -268,7 +268,7 @@ async function updateSeatMap(fullClassName, seatList) {
 
 // ---------- Navigation ----------
 function navigateToPage(pageName) {
-  const map = { Attendance: 'index.html', Points: 'points.html', Picker: 'picker.html', SeatMap: 'seatmap.html', Report: 'report.html' };
+  const map = { Attendance: 'index.html', Points: 'points.html', Picker: 'picker.html', SeatMap: 'seatmap.html', Report: 'report.html', Exam: 'exam.html' };
   location.href = map[pageName] || 'index.html';
 }
 
