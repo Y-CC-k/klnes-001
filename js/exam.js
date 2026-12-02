@@ -158,9 +158,9 @@ function updateClock() {
   const nextPeriod = getNextPeriod(now, date);
 
   if (nextPeriod) {
-    // 下課休息中：顯示休息中 + 倒數到下一節開始
+    // 下課休息中：顯示目前有第 X 節，但尚未開始
     const s = examSchedules[nextPeriod];
-    periodLabel.textContent = `下課休息中（下一節：第 ${nextPeriod} 節 ${PERIOD_LABELS[nextPeriod]} ${s.subject ? '— ' + s.subject : ''}）`;
+    periodLabel.textContent = `目前有第 ${nextPeriod} 節（${PERIOD_LABELS[nextPeriod]}）${s.subject ? '— ' + s.subject : ''}（尚未開始）`;
     countdownLabel.textContent = '距離下一節開始';
     countdownLabel.style.color = '#4caf50';
 
@@ -182,7 +182,7 @@ function updateClock() {
   }
 
   // 3. 今日無更多考試節次
-  periodLabel.textContent = '今日考試已結束';
+  periodLabel.textContent = '目前無考試節次';
   countdownLabel.textContent = '';
   countdownLabel.style.color = '';
   countdown.textContent = '--:--:--';
