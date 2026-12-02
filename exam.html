@@ -125,22 +125,23 @@
 
       .save-bar button.action-btn { flex: 1; }
 
-      /* ---------- 大字體人數顯示（三列垂直） ---------- */
+      /* ---------- 大字體人數顯示（三列垂直，標籤左輸入右） ---------- */
       .counts-big {
         display: flex; flex-direction: column; gap: 18px; align-items: center;
       }
 
       .count-big-item {
-        display: flex; flex-direction: column; align-items: center; gap: 8px;
-        width: 100%;
+        display: flex; flex-direction: row; align-items: center; gap: 16px;
+        width: 100%; max-width: 400px;
       }
 
       .count-label {
         font-size: 22px; font-weight: bold; color: var(--primary-dark);
+        min-width: 70px;
       }
 
       .count-big-item input {
-        width: 180px; height: 72px; font-size: 44px; font-weight: bold;
+        flex: 1; max-width: 200px; height: 72px; font-size: 44px; font-weight: bold;
         text-align: center; border: 2px solid var(--primary-border);
         border-radius: 12px; color: var(--primary-dark);
       }
