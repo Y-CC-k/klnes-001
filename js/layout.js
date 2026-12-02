@@ -91,7 +91,7 @@ function renderControlPanel(container, currentPage) {
   const classOnchange = cfg.classOnchange ? `onchange="${cfg.classOnchange}"` : 'onchange="loadMembers()"';
 
   // Build nav options, marking the current page as selected.
-  const navOptions = ['Attendance', 'Points', 'Picker', 'SeatMap', 'Report']
+  const navOptions = ['Attendance', 'Points', 'Picker', 'SeatMap', 'Report', 'Exam']
     .map(p => {
       const selected = p === currentPage ? 'selected' : '';
       return `<option value="${p}" ${selected}>${PAGE_CONFIG[p].label}</option>`;
