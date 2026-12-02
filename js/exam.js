@@ -61,23 +61,9 @@ function renderSchedule() {
 }
 
 // ---------- Render attendance counts ----------
+// 人數統計僅為三個大字體輸入欄位（應到/實到/缺席），不需要儲存
 function renderAttendanceCounts() {
-  const container = document.getElementById('attendanceContainer');
-  container.innerHTML = '';
-
-  EXAM_PERIODS.forEach(p => {
-    const item = document.createElement('div');
-    item.className = 'count-item';
-    item.innerHTML = `
-      <label>${PERIOD_LABELS[p]}</label>
-      <div class="count-fields">
-        <input type="number" id="exp-${p}" placeholder="應到" value="" min="0">
-        <input type="number" id="act-${p}" placeholder="實到" value="" min="0">
-        <input type="number" id="abs-${p}" placeholder="缺席" value="" min="0">
-      </div>
-    `;
-    container.appendChild(item);
-  });
+  // HTML 已靜態定義三個輸入欄位，此處無需動態渲染
 }
 
 // ---------- Save schedule ----------

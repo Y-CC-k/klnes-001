@@ -125,6 +125,26 @@
 
       .save-bar button.action-btn { flex: 1; }
 
+      /* ---------- 大字體人數顯示 ---------- */
+      .counts-big {
+        display: flex; gap: 12px; justify-content: center;
+      }
+
+      .count-big-item {
+        display: flex; flex-direction: column; align-items: center; gap: 6px;
+        flex: 1;
+      }
+
+      .count-label {
+        font-size: 14px; font-weight: bold; color: var(--primary-dark);
+      }
+
+      .count-big-item input {
+        width: 120px; height: 56px; font-size: 32px; font-weight: bold;
+        text-align: center; border: 2px solid var(--primary-border);
+        border-radius: 10px; color: var(--primary-dark);
+      }
+
       /* ---------- Bottom clock card ---------- */
       .clock-card {
         background: var(--primary-dark); color: white; border-radius: 16px;
@@ -185,8 +205,19 @@
         <div class="exam-right-col">
           <div class="card">
             <h3><i class="fa-solid fa-users"></i> 考試人數統計</h3>
-            <div id="attendanceContainer">
-              <!-- 由 exam.js 渲染四節人數輸入 -->
+            <div id="attendanceContainer" class="counts-big">
+              <div class="count-big-item">
+                <div class="count-label">應到</div>
+                <input type="number" id="countExpected" placeholder="0" min="0">
+              </div>
+              <div class="count-big-item">
+                <div class="count-label">實到</div>
+                <input type="number" id="countActual" placeholder="0" min="0">
+              </div>
+              <div class="count-big-item">
+                <div class="count-label">缺席</div>
+                <input type="number" id="countAbsent" placeholder="0" min="0">
+              </div>
             </div>
           </div>
         </div>

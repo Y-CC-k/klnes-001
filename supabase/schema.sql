@@ -85,8 +85,8 @@ update public.class_attendance set record_date = (recorded_at at time zone 'UTC'
 create index if not exists idx_attendance_class_period_date on public.class_attendance(full_class_name, period, recorded_at);
 
 -- Unique per student per class/period/day (plain columns, used by upsert onConflict)
-drop index if exists public.uq_attendance_class_period_day;
 alter table public.class_attendance drop constraint if exists uq_attendance_class_period_day;
+drop index if exists public.uq_attendance_class_period_day;
 alter table public.class_attendance add constraint uq_attendance_class_period_day
   unique (grade, class_name, seat_no, name, period, record_date);
 create index if not exists idx_points_class on public.class_points_log(full_class_name);
