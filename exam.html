@@ -119,12 +119,6 @@
         display: flex; gap: 6px; flex: 1;
       }
 
-      .save-bar {
-        display: flex; gap: 8px; margin-top: 8px;
-      }
-
-      .save-bar button.action-btn { flex: 1; }
-
       /* ---------- 大字體人數顯示（三列垂直，標籤左輸入右） ---------- */
       .counts-big {
         display: flex; flex-direction: column; gap: 18px; align-items: center;
@@ -197,14 +191,12 @@
             <div class="date-row">
               <label>考試日期：</label>
               <input type="date" id="examDate" onchange="loadExamData()">
-            </div>
-            <div id="scheduleContainer">
-              <!-- 由 exam.js 渲染四節考試輸入 -->
-            </div>
-            <div class="save-bar">
               <button class="action-btn btn-save" id="saveScheduleBtn" onclick="saveSchedule()">
                 <i class="fa-solid fa-floppy-disk"></i> 儲存排程
               </button>
+            </div>
+            <div id="scheduleContainer">
+              <!-- 由 exam.js 渲染四節考試輸入 -->
             </div>
           </div>
         </div>
